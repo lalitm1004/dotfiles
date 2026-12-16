@@ -1,0 +1,2 @@
+# Cloudflare WARP / warpscout — contains private keys, tokens, and a 19MB binary. Never commit.
+warpscout/

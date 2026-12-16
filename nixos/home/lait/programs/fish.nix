@@ -101,6 +101,7 @@
       gcl = "git clone";
       gl = "git log";
       t = "tree";
+      nd = "nix develop --command fish";
     };
 
     functions = {

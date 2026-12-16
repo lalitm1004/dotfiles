@@ -2,6 +2,9 @@
   nixpkgs.config.allowUnfree = true;
 
   home.packages = with pkgs; [
+    # Games
+    prismlauncher
+
     # Browsers
     brave
     firefox
@@ -11,11 +14,11 @@
 
     # Editors
     opencode
-    vscode
 
     # Terminal
     fish
     kitty
+    tmux
 
     # Files
     kdePackages.dolphin
@@ -24,34 +27,36 @@
     nerd-fonts.jetbrains-mono
 
     # Hyprland / Wayland
-    awww
     brightnessctl
     cliphist
-    fuzzel
-    grim
     hyprcursor
-    hypridle
-    hyprlock
     hyprpolkitagent
-    mako
-    networkmanager_dmenu
-    networkmanagerapplet
     pamixer
-    quickshell
-    slurp
     wl-clipboard
 
     # Hyprland extras (flake inputs)
     inputs.rose-pine-hyprcursor.packages.${pkgs.system}.default
 
     # Utilities
+    viddy
     cloudflare-warp
+    amneziawg-tools
     gh
     iproute2
     ripgrep
     stow
+    just
+    zip
+    unzip
+    btop
 
     # Toolchains
+
+    # Node
+    nodejs_24 # LTS, includes npm
+
+    # Python
+    uv
 
     # C / C++
     clang-tools
@@ -67,6 +72,7 @@
     rust-analyzer
     rustc
     rustfmt
+    rustPlatform.rustLibSrc
 
     # Go
     go

@@ -15,17 +15,22 @@
           scale    = 1.5,
       })
 
+      -- HDMI output (wired to the NVIDIA GPU, connector "HDMI-A-1").
+      -- Mirror the laptop screen (eDP-1) onto the external display.
+      hl.monitor({
+          output   = "HDMI-A-1",
+          mode     = "preferred",
+          position = "auto",
+          scale    = 1,
+          mirror   = "eDP-1",
+      })
+
       ---- MY PROGRAMS ----
       local terminal    = "kitty"
-      local menu        = "fuzzel"
       local fileManager = "dolphin"
 
       ---- AUTOSTART ----
       hl.on("hyprland.start", function()
-          hl.exec_cmd("quickshell")
-          hl.exec_cmd("mako")
-          hl.exec_cmd("awww-daemon")
-          hl.exec_cmd("hypridle")
           hl.exec_cmd("hyprpolkitagent")
           hl.exec_cmd("wl-paste --watch cliphist store")
       end)
@@ -78,15 +83,6 @@
           animations = {
               enabled = true,
           },
-      })
-
-      ---- LAYER RULES ----
-      hl.layer_rule({
-          name  = "quickshell-blur",
-          match = { namespace = "quickshell.*" },
-          blur  = true,
-          ignore_alpha = 0.4,
-          xray  = true,
       })
 
       ---- BEZIER / SPRING CURVES ----
@@ -156,10 +152,10 @@
       hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
       hl.bind(mainMod .. " + C", hl.dsp.window.close())
       hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
-      hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
+      hl.bind(mainMod .. " + R", hl.dsp.global("caelestia:launcher"))
       hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
       hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
-      hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
+      hl.bind(mainMod .. " + L", hl.dsp.global("caelestia:lock"))
 
       -- togglesplit was removed as a bare dispatcher in 0.54+; routed
       -- through layoutmsg now. Kept as a raw exec for compatibility.
@@ -171,12 +167,12 @@
       ---- CLIPBOARD HISTORY ----
       hl.bind(
           mainMod .. " + SHIFT + V",
-          hl.dsp.exec_cmd("cliphist list | fuzzel --dmenu | cliphist decode | wl-copy")
+          hl.dsp.exec_cmd("caelestia clipboard")
       )
 
       ---- SCREENSHOTS ----
-      hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("grim -g \"$(slurp)\" - | wl-copy"))
-      hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("grim - | wl-copy"))
+      hl.bind(mainMod .. " + SHIFT + S", hl.dsp.global("caelestia:screenshot"))
+      hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("caelestia screenshot"))
 
       ---- FOCUS MOVEMENT ----
       hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
@@ -219,8 +215,8 @@
       hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("pamixer -i 5"), { locked = true, repeating = true })
       hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("pamixer -d 5"), { locked = true, repeating = true })
       hl.bind("XF86AudioMute", hl.dsp.exec_cmd("pamixer -t"), { locked = true })
-      hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl set 5%+"), { locked = true, repeating = true })
-      hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 5%-"), { locked = true, repeating = true })
+      hl.bind("XF86MonBrightnessUp", hl.dsp.global("caelestia:brightnessUp"), { locked = true })
+      hl.bind("XF86MonBrightnessDown", hl.dsp.global("caelestia:brightnessDown"), { locked = true })
 
       ---- WINDOWS AND WORKSPACES ----
       hl.window_rule({

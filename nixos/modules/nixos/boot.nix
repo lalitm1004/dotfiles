@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+{ config, pkgs, ... }: {
   boot.loader.grub = {
     enable = true;
     device = "nodev";
@@ -10,4 +10,10 @@
   boot.loader.timeout = -1;
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
+  boot.kernelModules = [ "amneziawg" ];
+  boot.extraModulePackages = [
+    config.boot.kernelPackages.amneziawg
+  ];
+
+  boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
 }
